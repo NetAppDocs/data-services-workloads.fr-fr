@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: gcnv/create-volume.html 
+keywords: create volume, volume, file access, block access, host group, export rule, Flex Unified, ONTAP-mode 
+summary: Créez un volume sur un pool de stockage en mode Flex Unified ONTAP pour Google Cloud NetApp Volumes dans NetApp Workload Factory. 
+---
+= Créez un volume sur un pool de stockage Flex Unified dans NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Provisionnez un volume sur un pool de stockage Flex Unified en mode ONTAP afin de ne pas avoir besoin de l’interface de ligne de commande ONTAP ni de l’API REST.
+
+
+
+[[before-you-begin]]
+== Avant de commencer
+
+* Assurez-vous de disposer d'un pool de stockage approprié et du rôle adéquat avant de créer le volume.
+* Vous avez besoin d’un pool de stockage Flex Unified ONTAP-mode qui soit à l’état Ready.
+* Vous devez avoir le rôle d’administrateur Google Cloud NetApp Volumes.
+
+
+
+
+[[create-a-volume]]
+== Créer un volume
+
+Choisissez le type d'accès en fonction de la façon dont les clients ou les hôtes utiliseront le volume, car cela détermine les paramètres que vous devez configurer.
+
+.Étapes
+. Connectez-vous au link:https://console.netapp.com["NetApp Console"^].
+. Sélectionnez le menu image:workloads-menu-icon.png["L'icône du menu hamburger permet d'accéder à Workloads, l'élément de menu de Workload Factory"], *Charges de travail* > *Explorateur de volumes* > *Google Cloud NetApp Volumes*.
+. Sélectionnez *Créer un volume*.
+. Dans la section *Pool de stockage*, sélectionnez le projet, les informations d'identification et la région, puis sélectionnez un pool de stockage. Seuls les pools de stockage Ready Flex Unified ONTAP-mode sont disponibles.
+. Dans le champ *Nom du volume*, saisissez un nom pour le volume. Vous ne pourrez plus modifier ce nom après avoir créé le volume. Si vous le souhaitez, saisissez une description.
+. Dans *Taille du volume*, saisissez la taille et sélectionnez l'unité. La plage autorisée dépend de l'activation ou non des grands volumes dans le pool de stockage.
+. Dans *Accès*, sélectionnez le type d'accès.
++
+** *Accès aux fichiers*: Sélectionnez un protocole, saisissez un ou plusieurs noms de partage, puis définissez la règle d'export pour les clients autorisés à accéder au volume.
+** *Accès par blocs* : Sélectionnez le système d’exploitation de l’hôte, puis sélectionnez ou ajoutez un groupe d’hôtes. Workload Factory crée automatiquement le LUN. L’accès par blocs n’est pas disponible lorsque les grands volumes sont activés pour le pool de stockage.
+
+
+. Facultatif : dans *Labels*, ajoutez des étiquettes sous forme de paires clé-valeur.
+. Sélectionnez *Créer*.
+
+
+.Résultat
+Workload Factory vous ramène à Volumes explorer. L’état du volume s’affiche comme « Creating » jusqu’à la fin du processus. La création se poursuit même si vous quittez la page. En cas d’échec de la création, le volume est supprimé du tableau et l’erreur s’affiche dans link:../admin/monitor-operations.html["Tracker"].

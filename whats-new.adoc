@@ -15,6 +15,30 @@ Découvrez les nouveautés de Workload Factory dans la NetApp Console, telles qu
 
 
 
+[[27-november-2026]]
+== 27 novembre 2026
+
+
+
+[[google-cloud-netapp-volumes-enhancements]]
+=== Améliorations de Google Cloud NetApp Volumes
+
+Ces améliorations permettent de créer des volumes.
+
+
+
+==== Créer un volume sur un pool de stockage Flex Unified
+
+Vous pouvez créer un volume dans un pool de stockage Ready Flex Unified ONTAP depuis l'explorateur de volumes. Cela vous permet de configurer le stockage sans utiliser l'interface de ligne de commande ONTAP ni l'API REST.
+
+Choisissez soit l'accès aux fichiers, soit l'accès par blocs. L'accès par blocs n'est pas disponible si les grands volumes sont activés pour le pool de stockage.
+
+La création du volume se poursuit même après avoir quitté la page. En cas d'échec, celui-ci est indiqué dans Tracker.
+
+link:https://docs.netapp.com/us-en/data-services-workloads/gcnv/create-volume.html["Découvrez comment créer un volume"]
+
+
+
 [[26-november-2026]]
 == 26 novembre 2026
 
