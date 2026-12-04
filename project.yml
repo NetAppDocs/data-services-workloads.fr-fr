@@ -37,6 +37,11 @@ sidebar:
       entries:
       - title: Découvrez FSx pour ONTAP
         url: "/fsx-storage/learn-fsx-ontap.html"
+      - title: Démarrage rapide pour FSx for ONTAP
+        url: "/fsx-storage/quick-start-fsx.html"
+      - title: Ajoutez les informations d'identification AWS à votre compte Workload
+          Factory
+        url: "/fsx-storage/add-credentials.html"
       - title: Explorez les économies
         url: "/fsx-storage/explore-savings.html"
       - title: Créer des ressources de stockage
@@ -338,25 +343,64 @@ sidebar:
         url: "/oci/learn-about-oci.html"
       - title: Démarrage rapide pour OCI NetApp Storage Service
         url: "/oci/quick-start-oci.html"
-      - title: Ajouter les identifiants OCI
+      - title: Ajoutez les informations d'identification OCI à votre compte Workload
+          Factory
         url: "/oci/add-credentials-oci.html"
-      - title: Découvrez les systèmes de stockage OCI
+      - title: Découvrez les pools de stockage OCI
         url: "/oci/create-discover-systems.html"
-      - title: Se connecter à un système de stockage OCI
+      - title: Créer des ressources de stockage
+        entries:
+        - title: Créer une machine virtuelle de stockage
+          url: "/oci/create-storage-vm.html"
+        - title: Créer un volume
+          url: "/oci/create-volume.html"
+      - title: Connectez-vous à un système de stockage via un lien
         url: "/oci/create-link.html"
+      - title: Accédez à vos données
+        url: "/oci/access-data.html"
     - title: Protégez vos données
       entries:
+      - title: Gérer les politiques de snapshot
+        url: "/oci/manage-snapshot-policy.html"
+      - title: Cloner un volume
+        url: "/oci/clone-volume.html"
       - title: Créer un coffre-fort cyber pour protéger les données
         url: "/oci/create-cyber-vault.html"
-    - title: Gérer les ressources d’OCI NetApp Storage Service
+    - title: Gérer OCI NetApp Storage Service dans Workload Factory
       entries:
-      - title: Analyse de la configuration pour OCI NetApp Storage Service
-        url: "/oci/configuration-analysis.html"
-      - title: Améliorer les configurations du service de stockage OCI NetApp
-        url: "/oci/improve-configurations.html"
+      - title: Mettre en œuvre les meilleures pratiques en matière de pool de stockage
+        entries:
+        - title: Analyse de la configuration pour OCI NetApp Storage Service
+          url: "/oci/configuration-analysis.html"
+        - title: Mettre en œuvre des configurations de pool de stockage bien architecturées
+          url: "/oci/improve-configurations.html"
+      - title: Gérer les volumes
+        entries:
+        - title: Afficher les détails du volume
+          url: "/oci/view-volume-details.html"
+        - title: Gérer la capacité du volume
+          url: "/oci/manage-volume-capacity.html"
+        - title: Gérer les paramètres de volume
+          url: "/oci/manage-volume-settings.html"
+        - title: Modifier une politique de hiérarchisation
+          url: "/oci/change-tiering-policy.html"
+        - title: Gérer les règles d'export NFS
+          url: "/oci/manage-nfs-export-policy.html"
+        - title: Gérer les partages SMB/CIFS
+          url: "/oci/manage-cifs-share.html"
+        - title: Scinder un volume cloné
+          url: "/oci/split-cloned-volume.html"
+        - title: Supprimer un volume
+          url: "/oci/delete-volume.html"
+      - title: Gérer les pools de stockage
+        entries:
+        - title: Gérer la capacité du pool de stockage et les inodes
+          url: "/oci/manage-storage-pool-capacity.html"
+        - title: Gérer les paramètres du pool de stockage
+          url: "/oci/manage-system-settings.html"
     - title: Référence
       entries:
-      - title: Référence des autorisations pour OCI NetApp Storage Service
+      - title: Autorisations pour OCI NetApp Storage Service
         url: "/oci/permissions-oci.html"
   - title: Administrer Workload Factory
     entries:

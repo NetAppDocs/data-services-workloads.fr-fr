@@ -1,0 +1,46 @@
+---
+sidebar: sidebar 
+permalink: oci/split-cloned-volume.html 
+keywords: split clone volume, split cloned volume, flexclone, flexvol volume, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: Dans NetApp Workload Factory, séparez un volume FlexVol cloné du service de stockage OCI NetApp de son volume parent pour faire du clone un volume FlexVol normal en lecture/écriture. 
+---
+= Fractionner un volume OCI NetApp Storage Service cloné dans NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Séparez un volume FlexVol Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) cloné de son volume parent pour faire du clone un volume FlexVol standard en lecture/écriture dans NetApp Workload Factory.
+
+Les données restent accessibles sur le clone et le parent pendant la division. Le processus de division met à jour uniquement les métadonnées et nécessite un minimum d'E/S. Aucun bloc de données n'est copié.
+
+.À propos de cette tâche
+Ces conditions s'appliquent à l'opération de fractionnement du clone :
+
+* Vous ne pouvez pas créer de nouveaux instantanés du volume FlexClone pendant l'opération de fractionnement.
+* Vous ne pouvez pas séparer un volume FlexClone de son volume parent si le volume FlexClone fait partie d'une relation de protection des données.
+* Si vous mettez le volume FlexClone hors ligne pendant le fractionnement, l'opération de fractionnement est suspendue. Lorsque vous remettez le volume FlexClone en ligne, l'opération de fractionnement reprend.
+* Après la séparation, le volume parent FlexVol et le clone nécessitent tous deux l'espace total alloué, tel que déterminé par leurs garanties de volume.
+* Après avoir séparé un volume FlexClone de son parent, vous ne pouvez pas les réunir à nouveau.
+
+
+.Avant de commencer
+Veuillez respecter les conditions suivantes avant de fractionner un volume cloné :
+
+* Vous devez link:add-credentials-oci.html["accorder des identifiants avec la politique d'autorisation _operations and remediation_"^] utiliser Workload Factory.
+* Pour diviser un volume cloné, vous devez associer un lien. link:create-link.html["Apprenez comment associer un lien existant ou créer et associer un nouveau lien"^]. Après avoir associé le lien, revenez à cette tâche.
+* Le volume FlexClone doit être en ligne lorsque l'opération de fractionnement commence.
+* Le volume parent doit être en ligne pour que le fractionnement réussisse.
+
+
+.Étapes
+. Connectez-vous au link:https://console.netapp.com["NetApp Console"^].
+. Sélectionnez le menu image:workloads-menu-icon.png["L'icône du menu hamburger permet d'accéder à Workloads, l'élément de menu de Workload Factory"], *Workloads* > *Volumes explorer* > *OCI NetApp Storage Service*.
+. Sélectionnez le menu Actions du volume cloné à diviser.
+. Sélectionnez *Actions de protection des données*, puis *Fractionner le volume cloné*.
+. Dans la boîte de dialogue « Volume fractionné », confirmez le fractionnement.
+
+
+.Résultat
+Le volume cloné est séparé de son volume parent et apparaît dans l’explorateur de volumes comme un volume FlexVol normal.

@@ -1,0 +1,48 @@
+---
+sidebar: sidebar 
+permalink: oci/delete-volume.html 
+keywords: delete volume, volume deletion, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: 'Supprimez un volume inutile d"un pool de stockage OCI NetApp Storage Service dans NetApp Workload Factory après avoir supprimé ses relations de réplication et dissocié ses clones.' 
+---
+= Supprimer un volume OCI NetApp Storage Service dans NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Supprimez un volume dont vous n'avez plus besoin d'un pool de stockage Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) dans Workload Factory afin de libérer de l'espace. Cette opération est irréversible.
+
+.À propos de cette tâche
+Lorsque vous supprimez le volume, toutes les copies Snapshot locales du volume sont définitivement supprimées.
+
+Nous vous recommandons de supprimer toutes les relations de réplication existantes pour ce volume avant de le supprimer afin d'éviter de rompre ces relations.
+
+Les volumes contenant des fichiers immuables et des instantanés ne peuvent être supprimés qu'à la fin de la période de rétention.
+
+Les volumes parents qui possèdent des clones ne peuvent pas être supprimés tant que tous les clones n'ont pas été supprimés.
+
+.Avant de commencer
+Effectuez les tâches suivantes avant de supprimer un volume:
+
+* Identifiants : vous devez vous link:add-credentials-oci.html["accordez des identifiants avec la politique d’autorisation de _création et de suppression_"^]connecter à Workload Factory.
+* Relations de réplication : Supprimez toutes les relations de réplication existantes pour ce volume avant de le supprimer afin qu’aucune relation rompue ne subsiste.
+* Clones : vous ne pouvez pas supprimer un volume parent s’il possède un clone. link:split-cloned-volume.html["Fractionner le clone"] du volume parent d’abord.
+
+
+.Étapes
+. Connectez-vous au link:https://console.netapp.com["NetApp Console"^].
+. Sélectionnez le menu image:workloads-menu-icon.png["L'icône du menu hamburger permet d'accéder à Workloads, l'élément de menu de Workload Factory"], *Workloads* > *Volumes explorer* > *OCI NetApp Storage Service*.
+. Sélectionnez le menu Actions du volume à supprimer.
+. Sélectionnez *Actions de base*, puis *Supprimer le volume*.
+. Dans la boîte de dialogue Supprimer le volume, procédez comme suit :
++
+.. Consultez les informations relatives à la suppression du volume et sélectionnez *Continuer*.
+.. Tapez "delete" pour supprimer le volume.
+.. Sélectionnez *Supprimer* pour confirmer.
+
+
+
+
+.Résultat
+Workload Factory supprime le volume et le retire de Volumes explorer.

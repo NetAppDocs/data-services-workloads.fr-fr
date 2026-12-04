@@ -1,0 +1,101 @@
+---
+sidebar: sidebar 
+permalink: oci/create-volume.html 
+keywords: create volume, oci nss volume, flexvol, flexgroup, nfs, smb, cifs, iscsi, oci nss, oracle cloud infrastructure 
+summary: Après avoir découvert un pool de stockage OCI NetApp Storage Service, créez des volumes dans NetApp Workload Factory pour regrouper vos données et contrôler la façon dont les clients y accèdent. 
+---
+= Créez un volume du service de stockage OCI dans NetApp NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Après avoir découvert un pool de stockage Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS), créez des volumes dans NetApp Workload Factory en tant que ressources virtuelles pour regrouper vos données.
+
+
+
+[[about-this-task]]
+== À propos de cette tâche
+
+Les volumes OCI NSS regroupent les données virtuellement, déterminent leur mode de stockage et le type d'accès à ces données. Les données stockées dans un volume consomment principalement de l'espace SSD. Selon la stratégie de hiérarchisation du volume, elles peuvent également consommer de l'espace de stockage du pool de capacité. Vous définissez la taille d'un volume lors de sa création et vous pouvez la modifier ultérieurement.
+
+Vous pouvez utiliser les protocoles suivants pour vos volumes :
+
+* SMB/CIFS : protocole de stockage de fichiers pour les systèmes d’exploitation Windows
+* NFS : protocole de stockage de fichiers pour les systèmes d’exploitation Unix
+* iSCSI : protocole de stockage bloc
+
+
+
+
+[[before-you-begin]]
+== Avant de commencer
+
+Veuillez prendre connaissance des prérequis suivants avant de créer un volume :
+
+* Vous devez disposer d'un pool de stockage OCI NSS dans la console Workload Factory link:create-discover-systems.html["Apprenez à découvrir un système de stockage OCI NSS"].
+* Vous devez disposer d'une machine virtuelle de stockage. link:create-storage-vm.html["Apprenez à créer une machine virtuelle de stockage"].
+* Vous devez link:add-credentials-oci.html["accordez des identifiants avec la politique d’autorisation de _création et de suppression_"^] dans Workload Factory.
+* Pour l'accès au protocole, complétez les éléments suivants :
++
+** Pour configurer l'accès au volume, vous devez associer un lien. link:create-link.html["Apprenez comment associer un lien existant ou créer et associer un nouveau lien"]. Une fois le lien associé, revenez à cette tâche.
+** Vous devez configurer l'accès pour le protocole que vous avez sélectionné : SMB/CIFS, NFS ou iSCSI.
+
+
+
+
+
+
+[[create-a-volume]]
+== Créer un volume
+
+Vous pouvez créer un volume depuis la console Workload Factory. Vous pouvez également utiliser l'API REST dans le Codebox pour automatiser la création de volumes. link:../admin/use-codebox.html#how-to-use-codebox["Apprenez à utiliser Codebox pour l’automatisation"].
+
+.Étapes
+. Connectez-vous au link:https://console.netapp.com["NetApp Console"^].
+. Sélectionnez le menu image:workloads-menu-icon.png["L'icône du menu hamburger permet d'accéder à Workloads, l'élément de menu de Workload Factory"], *Workloads* > *Volumes explorer* > *OCI NetApp Storage Service*.
+. Sélectionnez *Créer un volume*.
+. Sur la page Créer un volume, dans la section Informations générales, indiquez les informations suivantes :
++
+** *Détails du pool de stockage*:
++
+*** *Tenancy* : Sélectionnez le tenant dans lequel créer le volume.
+*** *Région* : Sélectionnez la région dans laquelle créer le volume.
+*** *Nom du pool de stockage* : Sélectionnez le pool de stockage dans lequel créer le volume.
+
+
+** *Détails du volume*:
+** *Nom du volume* : Veuillez saisir un nom pour le volume.
+** *Nom de la machine virtuelle de stockage* : Sélectionnez la machine virtuelle de stockage qui hébergera le volume.
+** *Style de volume* : sélectionnez le volume *FlexVol* ou *FlexGroup*.
++
+*** Un volume FlexVol est un type de stockage logique dans ONTAP permettant de gérer les données. Le style de volume FlexVol est sélectionné par défaut.
+*** Un volume _FlexGroup_ est un conteneur NAS à extension horizontale offrant des performances élevées, une répartition automatique de la charge et une grande évolutivité. Il se compose de plusieurs volumes membres (constituants) qui partagent le trafic de manière transparente.
+
+
+** *Taille du volume* : Saisissez la taille du volume et l’unité.
+
+
+. Sous Efficacité et protection, fournissez les informations suivantes :
++
+** *Politique de snapshot* : Sélectionnez la politique de snapshot pour spécifier la fréquence et la durée de conservation des snapshots. Pour afficher les politiques d'instantané existantes, vous devez link:create-link.html["associer un lien"].
+
+
+. Dans la section Configuration avancée, saisissez les informations suivantes. Les champs de cette section varient selon le style de volume sélectionné.
++
+** *Chemin de jonction* : indiquez l’emplacement dans le namespace de la VM de stockage où le volume est monté. Le chemin de jonction par défaut est `/<volume-name>`.
+** *Nom de l'agrégat* : Uniquement pour les volumes FlexVol. Sélectionnez l'agrégat qui hébergera le nouveau volume.
+** *Liste des agrégats* : Uniquement pour les volumes FlexGroup. Ajoutez ou supprimez des agrégats. Le nombre minimal d’agrégats est de un.
+** *Nombre de constituants* : Uniquement pour les volumes FlexGroup. Entrez le nombre de constituants par agrégat.
+
+
+. Sélectionnez *Créer*.
+
+
+.Informations connexes
+* link:view-volume-details.html["Afficher les détails du volume OCI NSS"]
+* link:manage-volume-capacity.html["Gérer la capacité de volume OCI NSS"]
+* link:manage-volume-settings.html["Gérer les paramètres de volume OCI NSS"]
+* link:delete-volume.html["Supprimer un volume OCI NSS"]
+

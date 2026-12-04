@@ -1,0 +1,103 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-cifs-share.html 
+keywords: cifs, smb, cifs share, smb share, create share, change share, delete share, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: Créez, modifiez ou supprimez un partage SMB/CIFS pour un volume OCI NetApp Storage Service dans NetApp Workload Factory, et contrôlez les utilisateurs et les groupes autorisés à y accéder. 
+---
+= Gérez le partage SMB/CIFS d'un volume NetApp Storage Service pour OCI dans NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Créez, modifiez ou supprimez un partage SMB/CIFS pour un volume Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) dans NetApp Workload Factory. Contrôlez quels utilisateurs et groupes peuvent accéder au partage ainsi que leur niveau d'autorisation.
+
+.Avant de commencer
+Avant de commencer, procédez comme suit :
+
+* Vous devez link:add-credentials-oci.html["accorder des identifiants avec la politique d'autorisation _operations and remediation_"^] utiliser Workload Factory.
+* Pour gérer les partages SMB/CIFS, vous devez associer un lien. link:create-link.html["Apprenez comment associer un lien existant ou créer et associer un nouveau lien"^]. Une fois le lien associé, revenez à cette tâche.
+* Déterminez les utilisateurs ou les groupes auxquels donner accès et le niveau d’autorisation à leur accorder.
+
+
+
+
+[[create-an-smbcifs-share-for-a-volume]]
+== Créer un partage SMB/CIFS pour un volume
+
+Créer un partage SMB/CIFS pour un volume.
+
+
+NOTE: Un serveur CIFS est nécessaire pour créer des partages SMB/CIFS.
+
+.Étapes
+. Connectez-vous au link:https://console.netapp.com["NetApp Console"^].
+. Sélectionnez le menu image:workloads-menu-icon.png["L'icône du menu hamburger permet d'accéder à Workloads, l'élément de menu de Workload Factory"], *Charges de travail* > *Explorateur de volumes*.
+. Sélectionnez le menu Actions du volume pour lequel vous souhaitez créer le partage SMB/CIFS.
+. Sélectionnez *Advanced actions*, puis *Manage SMB/CIFS shares*.
+. Sur la page Gérer les partages SMB/CIFS, sélectionnez *Créer un partage SMB/CIFS*.
+. Dans la boîte de dialogue Créer un partage SMB/CIFS, indiquez les informations suivantes :
++
+.. *Nom* : Saisissez le nom du partage CIFS.
+.. *Chemin* : Définissez le chemin en utilisant le nom de volume par défaut, ou indiquez un partage vers un répertoire interne.
++
+Les entrées de chemin valides pour le nom du volume, par exemple "avocado", sont les suivantes :
+
++
+*** /avocado
+*** /avocado/folder
+*** /avocado/folder/subfolder
+*** /avocado/file-name
++
+Les chemins d'accès valides pour le nom du partage, par exemple « Server », sont les suivants :
+
+*** \\Server
+*** \\Server\Projects
+*** \\Server\Projects\Shared resources
+
+
+.. *Autorisations* : Sélectionnez Contrôle total, Lecture/Écriture, Lecture ou Aucun accès, puis saisissez les utilisateurs ou les groupes séparés par un point-virgule ( ; ). Les utilisateurs et les groupes sont sensibles à la casse. Indiquez le domaine de l’utilisateur au format « domaine\nom_utilisateur ».
+
+
+. Sélectionnez *Créer*.
+
+
+
+
+[[change-an-smbcifs-share-for-a-volume]]
+== Changer un partage CIFS pour un volume
+
+Modifiez les paramètres de partage SMB/CIFS d'un volume.
+
+.Étapes
+. Connectez-vous au link:https://console.netapp.com["NetApp Console"^].
+. Sélectionnez le menu image:workloads-menu-icon.png["L'icône du menu hamburger permet d'accéder à Workloads, l'élément de menu de Workload Factory"], *Charges de travail* > *Explorateur de volumes*.
+. Sélectionnez le menu Actions du volume pour lequel vous souhaitez modifier le partage SMB/CIFS.
+. Sélectionnez *Advanced actions*, puis *Manage SMB/CIFS shares*.
+. Sur la page Gérer les partages SMB/CIFS, sélectionnez *Afficher et modifier*.
+. Modifiez les autorisations d'accès SMB/CIFS, ou les utilisateurs ou groupes auxquels accorder des autorisations.
++
+Les modifications pourraient entraîner la perte d'accès des utilisateurs ou groupes actuels au partage SMB/CIFS.
+
+. Sélectionnez *Appliquer* pour enregistrer les modifications.
+
+
+
+
+[[delete-an-smbcifs-share-for-a-volume]]
+== Supprimer un partage SMB/CIFS pour un volume
+
+Supprimez un partage CIFS pour un volume lorsque les utilisateurs n'en ont plus besoin.
+
+.Étapes
+. Connectez-vous au link:https://console.netapp.com["NetApp Console"^].
+. Sélectionnez le menu image:workloads-menu-icon.png["L'icône du menu hamburger permet d'accéder à Workloads, l'élément de menu de Workload Factory"], *Workloads* > *Volumes explorer* > *OCI NetApp Storage Service*.
+. Sélectionnez le menu Actions du volume pour lequel vous souhaitez supprimer le partage SMB/CIFS.
+. Sélectionnez *Advanced actions*, puis *Manage SMB/CIFS shares*.
+. Sur la page Gérer les partages SMB/CIFS, sélectionnez le menu Actions du partage SMB/CIFS, puis sélectionnez *Supprimer*.
++
+La suppression du partage CIFS le rend indisponible et inaccessible à tous les utilisateurs souhaitant le monter.
+
+. Dans la boîte de dialogue Supprimer le partage SMB/CIFS, sélectionnez *Supprimer* pour confirmer la suppression.
+

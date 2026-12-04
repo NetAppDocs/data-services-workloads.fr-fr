@@ -1,0 +1,57 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-snapshot-policy.html 
+keywords: assign snapshot policy, change snapshot policy, remove snapshot policy, snapshot policies, snapshot schedule, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: Attribuez une stratégie de snapshot à un volume OCI NetApp Storage Service, ou supprimez-en une, dans NetApp Workload Factory afin que le système crée des snapshots planifiés du volume. 
+---
+= Gérer les stratégies de snapshot pour les volumes OCI NetApp Storage Service
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Attribuez une stratégie de snapshot à un volume Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) dans NetApp Workload Factory afin de créer des snapshots planifiés du volume. Une stratégie de snapshot définit la manière dont le système crée les snapshots d'un volume.
+
+Les politiques de snapshots pour les volumes d'un pool de stockage OCI NSS sont gérées au niveau de la machine virtuelle de stockage.
+
+
+
+[[assign-a-snapshot-policy-to-a-volume]]
+== Attribuer une stratégie de snapshot à un volume
+
+Vous pouvez attribuer une stratégie de snapshot à un seul volume afin de créer des snapshots planifiés pour ce volume.
+
+.Avant de commencer
+* Vous devez link:add-credentials-oci.html["accorder des identifiants avec la politique d'autorisation _operations and remediation_"^] utiliser Workload Factory.
+* Vous devez associer un lien pour attribuer une stratégie d'instantanés. link:create-link.html["Apprenez comment associer un lien existant ou créer et associer un nouveau lien"^]. Une fois le lien associé, revenez à cette tâche.
+
+
+[[assign-snapshot-policy]]
+.Étapes
+. Connectez-vous au link:https://console.netapp.com["NetApp Console"^].
+. Sélectionnez le menu image:workloads-menu-icon.png["L'icône du menu hamburger permet d'accéder à Workloads, l'élément de menu de Workload Factory"], *Workloads* > *Volumes explorer* > *OCI NetApp Storage Service*.
+. Sélectionnez le menu Actions du volume auquel vous souhaitez attribuer une stratégie de snapshot.
+. Sélectionnez *Actions avancées*, puis sélectionnez *Attribuer une stratégie d'instantané*.
+. Dans la boîte de dialogue « Attribuer une stratégie d’instantané », sélectionnez la stratégie d’instantané à attribuer au volume et examinez la planification de la stratégie.
+. Sélectionnez *Attribuer*.
+
+
+.Résultat
+La stratégie de snapshot est attribuée au volume.
+
+
+
+[[remove-a-snapshot-policy-from-a-volume]]
+== Supprimer une stratégie d'instantané d'un volume
+
+Supprimez une stratégie de snapshot d'un volume lorsque vous ne souhaitez plus disposer de snapshots planifiés pour ce volume.
+
+.Étapes
+. Suivez les étapes pour <<assign-snapshot-policy,attribuer une stratégie de snapshot à un volume>> jusqu'à ce que vous ouvriez la boîte de dialogue « Attribuer une stratégie d'instantané ».
+. Dans la boîte de dialogue Attribuer une stratégie Snapshot, sélectionnez *None* pour supprimer la stratégie Snapshot.
+. Sélectionnez *Attribuer*.
+
+
+.Résultat
+La stratégie de snapshot est supprimée du volume.
